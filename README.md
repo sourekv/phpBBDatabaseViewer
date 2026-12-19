@@ -30,7 +30,7 @@ Doplněk pro phpBB 3.3 a 4.0, velmi odlehčená obdoba phpMyAdmin, která jen č
 
 V databázi nejde nic změnit. Každý dotaz běží v transakci jen pro čtení a doplněk ještě předtím odmítne vše kromě jednoho čtecího příkazu, také komentáře, zpětná lomítka a funkce jako `LOAD_FILE` nebo `SLEEP`. Kontrola je schválně přísná, takže může odmítnout i neškodný dotaz. Každý spuštěný dotaz se zapíše do protokolu administrace.
 
-![Stránka SQL dotazu](screenshots/acp_query_en.png)
+![Stránka SQL dotazu se zakrytými jmény](screenshots/acp_query_cs.png)
 
 ![Tabulka se strukturou a řádky](screenshots/acp_table_en.png)
 
