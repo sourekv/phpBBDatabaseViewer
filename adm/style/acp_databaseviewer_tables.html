@@ -1,0 +1,25 @@
+{% include 'overall_header.html' %}
+
+<a id="maincontent"></a>
+
+<h1>{{ lang('ACP_DBV_TABLES') }}</h1>
+<p>{{ lang('ACP_DBV_TABLES_EXPLAIN') }}</p>
+
+<table class="table1 zebra-table">
+	<thead>
+		<tr>
+			<th>{{ lang('ACP_DBV_TABLE') }}</th>
+			<th>{{ lang('ACP_DBV_ROWS') }}</th>
+		</tr>
+	</thead>
+	<tbody>
+		{% for table in tables %}
+		<tr>
+			<td><a href="{{ table.U_TABLE }}">{{ table.NAME }}</a></td>
+			<td>{{ table.ROWS }}</td>
+		</tr>
+		{% endfor %}
+	</tbody>
+</table>
+
+{% include 'overall_footer.html' %}

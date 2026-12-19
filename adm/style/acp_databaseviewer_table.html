@@ -1,0 +1,69 @@
+{% include 'overall_header.html' %}
+
+<a id="maincontent"></a>
+
+<a href="{{ U_BACK }}" style="float: {{ S_CONTENT_FLOW_END }};">&laquo; {{ lang('BACK') }}</a>
+
+<h1>{{ TABLE }}</h1>
+
+{% if ERROR %}
+<div class="errorbox"><p>{{ ERROR }}</p></div>
+{% endif %}
+
+<h2>{{ lang('ACP_DBV_STRUCTURE') }}</h2>
+<table class="table1 zebra-table">
+	<thead>
+		<tr>
+			<th>{{ lang('ACP_DBV_COLUMN') }}</th>
+			<th>{{ lang('ACP_DBV_TYPE') }}</th>
+			<th>NULL</th>
+			<th>{{ lang('ACP_DBV_DEFAULT') }}</th>
+			<th>{{ lang('ACP_DBV_KEY') }}</th>
+		</tr>
+	</thead>
+	<tbody>
+		{% for column in structure %}
+		<tr>
+			<td>{{ column.NAME }}</td>
+			<td>{{ column.TYPE }}</td>
+			<td>{% if column.S_NULL %}{{ lang('YES') }}{% else %}{{ lang('NO') }}{% endif %}</td>
+			<td>{{ column.DEFAULT }}</td>
+			<td>{{ column.KEY }}</td>
+		</tr>
+		{% endfor %}
+	</tbody>
+</table>
+
+<h2>{{ lang('ACP_DBV_ROWS') }}: {{ TOTAL }}</h2>
+<form method="post" action="{{ U_FILTER }}">
+	<fieldset class="display-options">
+		<label for="column">{{ lang('ACP_DBV_SEARCH_IN') }}:
+			<select name="column" id="column">
+				{% for column in structure %}
+				<option value="{{ column.NAME }}"{% if column.S_SEARCH %} selected="selected"{% endif %}>{{ column.NAME }}</option>
+				{% endfor %}
+			</select>
+		</label>
+		<input type="text" name="search" value="{{ SEARCH }}" title="{{ lang('SEARCH') }}" />
+		<label for="sk">{{ lang('ACP_DBV_SORT') }}:
+			<select name="sk" id="sk">
+				{% for column in structure %}
+				<option value="{{ column.NAME }}"{% if column.S_SORT %} selected="selected"{% endif %}>{{ column.NAME }}</option>
+				{% endfor %}
+			</select>
+		</label>
+		<select name="sd" title="{{ lang('ACP_DBV_SORT') }}">
+			<option value="a">{{ lang('ACP_DBV_ASC') }}</option>
+			<option value="d"{% if SORT_DIR == 'd' %} selected="selected"{% endif %}>{{ lang('ACP_DBV_DESC') }}</option>
+		</select>
+		<input class="button2" type="submit" value="{{ lang('GO') }}" />
+	</fieldset>
+</form>
+
+{% include 'databaseviewer_grid.html' %}
+
+<div class="pagination">
+	{% include 'pagination.html' %}
+</div>
+
+{% include 'overall_footer.html' %}

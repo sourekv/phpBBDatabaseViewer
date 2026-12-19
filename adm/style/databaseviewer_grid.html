@@ -1,0 +1,24 @@
+<div style="overflow-x: auto;">
+	<table class="table1 zebra-table">
+		<thead>
+			<tr>
+				{% for column in head %}
+				<th style="text-transform: none;">{{ column.NAME }}</th>
+				{% endfor %}
+			</tr>
+		</thead>
+		<tbody>
+			{% for row in rows %}
+			<tr>
+				{% for cell in row.cells %}
+				<td style="vertical-align: top; min-width: 3em; max-width: 30em; word-wrap: break-word;">{% if cell.S_NULL %}<em>NULL</em>{% else %}{{ cell.VALUE }}{% endif %}</td>
+				{% endfor %}
+			</tr>
+			{% else %}
+			<tr>
+				<td colspan="{{ head|length ?: 1 }}" style="text-align: center;">{{ lang('ACP_DBV_NO_ROWS') }}</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</div>

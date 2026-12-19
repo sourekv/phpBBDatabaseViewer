@@ -1,0 +1,30 @@
+{% include 'overall_header.html' %}
+
+<a id="maincontent"></a>
+
+<h1>{{ lang('ACP_DBV_QUERY') }}</h1>
+<p>{{ lang('ACP_DBV_QUERY_EXPLAIN') }}</p>
+
+{% if ERROR %}
+<div class="errorbox"><p>{{ ERROR }}</p></div>
+{% endif %}
+
+<form method="post" action="{{ U_ACTION }}">
+	<fieldset>
+		<textarea name="sql" rows="8" cols="80" style="width: 100%; font-family: monospace;" spellcheck="false" title="SQL">{{ SQL }}</textarea>
+		<p class="submit-buttons">
+			<input class="button1" type="submit" name="run" value="{{ lang('ACP_DBV_RUN') }}" />
+		</p>
+		{{ S_FORM_TOKEN }}
+	</fieldset>
+</form>
+
+{% if S_RESULT %}
+<p>{{ lang('ACP_DBV_ROWS') }}: <strong>{{ ROW_COUNT }}</strong> ({{ QUERY_TIME }} s)</p>
+{% if S_TRUNCATED %}
+<div class="errorbox"><p>{{ lang('ACP_DBV_TRUNCATED', MAX_ROWS) }}</p></div>
+{% endif %}
+{% include 'databaseviewer_grid.html' %}
+{% endif %}
+
+{% include 'overall_footer.html' %}
