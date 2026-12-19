@@ -17,9 +17,9 @@ Nothing in the database can be changed. Each query runs in a read-only transacti
 
 **Permission and privacy.** Both pages require the permission to back up the database, because they show everything a backup contains: password hashes, e-mail addresses, session identifiers and private messages. A query can also read other databases that the forum's database user has access to.
 
-Requirements: phpBB 3.3 or 4.0 (4.0 is still an alpha; checked with 4.0.0-a2), PHP 7.1.3 or newer, MySQL or MariaDB, PostgreSQL, or SQLite 3. Tested with SQLite only.
+Requirements: phpBB 3.3 or 4.0 (4.0 is still an alpha; checked with 4.0.0-a2), PHP 7.1.3 or newer, MySQL or MariaDB, PostgreSQL, or SQLite 3. Tried with SQLite and with MySQL or MariaDB; not tried with PostgreSQL.
 
-Installation: copy the files to `ext/sourekv/databaseviewer/` and enable the extension under Customise, Manage extensions.
+Installation: copy the files to `ext/sourekv/databaseviewer/` and enable the extension under Customise, Manage extensions. Updating: overwrite the files and purge the board's cache.
 
 ## Česky
 
@@ -36,9 +36,9 @@ V databázi nejde nic změnit. Každý dotaz běží v transakci jen pro čtení
 
 **Oprávnění a soukromí.** Obě stránky vyžadují oprávnění zálohovat databázi, protože ukazují všechno, co obsahuje záloha: otisky hesel, e-mailové adresy, identifikátory relací a soukromé zprávy. Dotazem lze číst i jiné databáze, ke kterým má přístup databázový uživatel fóra.
 
-Požadavky: phpBB 3.3 nebo 4.0 (4.0 je zatím alfa; ověřeno na 4.0.0-a2), PHP 7.1.3 nebo novější, MySQL nebo MariaDB, PostgreSQL, nebo SQLite 3. Vyzkoušeno jen se SQLite.
+Požadavky: phpBB 3.3 nebo 4.0 (4.0 je zatím alfa; ověřeno na 4.0.0-a2), PHP 7.1.3 nebo novější, MySQL nebo MariaDB, PostgreSQL, nebo SQLite 3. Vyzkoušeno se SQLite a s MySQL nebo MariaDB, s PostgreSQL ne.
 
-Instalace: soubory nahrajte do `ext/sourekv/databaseviewer/` a doplněk povolte v sekci Přizpůsobení, Správa rozšíření.
+Instalace: soubory nahrajte do `ext/sourekv/databaseviewer/` a doplněk povolte v sekci Přizpůsobení, Správa rozšíření. Aktualizace: přepište soubory a vymažte mezipaměť fóra.
 
 ## License
 
