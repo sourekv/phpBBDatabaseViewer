@@ -2,7 +2,7 @@
 	"name": "sourekv/databaseviewer",
 	"type": "phpbb-extension",
 	"description": "Browse database tables and run read-only SQL queries in the ACP.",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"license": "GPL-2.0-only",
 	"authors": [
 		{
@@ -16,6 +16,12 @@
 	},
 	"extra": {
 		"display-name": "Database viewer",
+		"version-check": {
+			"host": "raw.githubusercontent.com",
+			"directory": "/sourekv/phpBBDatabaseViewer/main",
+			"filename": "version.json",
+			"ssl": true
+		},
 		"soft-require": {
 			"phpbb/phpbb": ">=3.3.0,<5.0.0@dev"
 		}

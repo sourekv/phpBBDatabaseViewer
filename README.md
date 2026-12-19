@@ -21,6 +21,8 @@ Requirements: phpBB 3.3 or 4.0 (4.0 is still an alpha; checked with 4.0.0-a2), P
 
 Installation: copy the files to `ext/sourekv/databaseviewer/` and enable the extension under Customise, Manage extensions. Updating: overwrite the files and purge the board's cache.
 
+Version check: the board downloads `version.json` from this repository on GitHub to tell whether a newer version exists. No data about the board or its users is sent with the request.
+
 ## Česky
 
 Doplněk pro phpBB 3.3 a 4.0, velmi odlehčená obdoba phpMyAdmin, která jen čte. Do administrace přidá v sekci **Údržba, Databáze** dvě stránky:
@@ -39,6 +41,8 @@ V databázi nejde nic změnit. Každý dotaz běží v transakci jen pro čtení
 Požadavky: phpBB 3.3 nebo 4.0 (4.0 je zatím alfa; ověřeno na 4.0.0-a2), PHP 7.1.3 nebo novější, MySQL nebo MariaDB, PostgreSQL, nebo SQLite 3. Vyzkoušeno se SQLite a s MySQL nebo MariaDB, s PostgreSQL ne.
 
 Instalace: soubory nahrajte do `ext/sourekv/databaseviewer/` a doplněk povolte v sekci Přizpůsobení, Správa rozšíření. Aktualizace: přepište soubory a vymažte mezipaměť fóra.
+
+Kontrola verzí: fórum si z tohoto repozitáře na GitHubu stáhne soubor `version.json`, aby zjistilo, jestli je novější verze. S požadavkem se neposílají žádné údaje o fóru ani uživatelích.
 
 ## License
 
