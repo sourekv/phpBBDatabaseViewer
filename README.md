@@ -32,7 +32,7 @@ V databázi nejde nic změnit. Každý dotaz běží v transakci jen pro čtení
 
 ![Stránka SQL dotazu se zakrytými jmény](screenshots/acp_query_cs.png)
 
-![Tabulka se strukturou a řádky](screenshots/acp_table_en.png)
+![Tabulka se strukturou a řádky](screenshots/acp_table_cs.png)
 
 **Oprávnění a soukromí.** Obě stránky vyžadují oprávnění zálohovat databázi, protože ukazují všechno, co obsahuje záloha: otisky hesel, e-mailové adresy, identifikátory relací a soukromé zprávy. Dotazem lze číst i jiné databáze, ke kterým má přístup databázový uživatel fóra.
 
