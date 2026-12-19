@@ -11,7 +11,7 @@
 			{% for row in rows %}
 			<tr>
 				{% for cell in row.cells %}
-				<td style="vertical-align: top; min-width: 3em; max-width: 30em; word-wrap: break-word;">{% if cell.S_NULL %}<em>NULL</em>{% else %}{{ cell.VALUE }}{% endif %}</td>
+				<td style="vertical-align: top; min-width: 3em; max-width: 30em; word-wrap: break-word;"{% if cell.FULL %} data-full="{{ cell.FULL }}"{% endif %}>{% if cell.S_NULL %}<em>NULL</em>{% else %}{{ cell.VALUE }}{% endif %}</td>
 				{% endfor %}
 			</tr>
 			{% else %}

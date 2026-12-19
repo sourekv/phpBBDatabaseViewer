@@ -7,7 +7,7 @@
 A phpBB 3.3 and 4.0 extension, a very light take on phpMyAdmin that only reads. It adds two pages to the Administration Control Panel under **Maintenance, Database**:
 
 - **Database tables**: all tables with their row counts; for each table its structure and its rows (50 per page) with sorting and searching in one column.
-- **SQL query**: your own reading query (SELECT, WITH, SHOW, DESCRIBE, EXPLAIN). At most 500 rows are shown.
+- **SQL query**: your own reading query (SELECT, WITH, SHOW, DESCRIBE, EXPLAIN). At most 500 rows are shown. A button copies the result to the clipboard as an HTML table (pasted into a text editor it gives the HTML source).
 
 Nothing in the database can be changed. Each query runs in a read-only transaction, and before that the extension refuses anything but a single reading statement, including comments, backslashes and functions such as `LOAD_FILE` or `SLEEP`. The check is strict on purpose, so it may refuse a harmless query. Every query you run is written to the administration log.
 
@@ -26,7 +26,7 @@ Installation: copy the files to `ext/sourekv/databaseviewer/` and enable the ext
 Doplněk pro phpBB 3.3 a 4.0, velmi odlehčená obdoba phpMyAdmin, která jen čte. Do administrace přidá v sekci **Údržba, Databáze** dvě stránky:
 
 - **Tabulky databáze**: všechny tabulky s počtem řádků; u každé její struktura a řádky (50 na stránku) s řazením a hledáním v jednom sloupci.
-- **SQL dotaz**: vlastní čtecí dotaz (SELECT, WITH, SHOW, DESCRIBE, EXPLAIN). Zobrazí se nejvýše 500 řádků.
+- **SQL dotaz**: vlastní čtecí dotaz (SELECT, WITH, SHOW, DESCRIBE, EXPLAIN). Zobrazí se nejvýše 500 řádků. Tlačítko zkopíruje výsledek do schránky jako HTML tabulku (v textovém editoru se vloží její zdrojový kód).
 
 V databázi nejde nic změnit. Každý dotaz běží v transakci jen pro čtení a doplněk ještě předtím odmítne vše kromě jednoho čtecího příkazu, také komentáře, zpětná lomítka a funkce jako `LOAD_FILE` nebo `SLEEP`. Kontrola je schválně přísná, takže může odmítnout i neškodný dotaz. Každý spuštěný dotaz se zapíše do protokolu administrace.
 

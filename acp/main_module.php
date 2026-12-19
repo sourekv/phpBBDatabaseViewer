@@ -237,10 +237,23 @@ class main_module
 			{
 				$template->assign_block_vars('rows.cells', array(
 					'VALUE'		=> $this->cell($value),
+					// The whole value of a shortened cell, for copying
+					'FULL'		=> $this->is_long($value) ? $this->escape($value) : '',
 					'S_NULL'	=> $value === null,
 				));
 			}
 		}
+	}
+
+	/**
+	 * Whether a value is too long to be shown whole.
+	 *
+	 * @param mixed $value Value from the database
+	 * @return bool
+	 */
+	protected function is_long($value)
+	{
+		return (bool) preg_match('~^.{' . self::MAX_CELL . '}(?=.)~su', (string) $value);
 	}
 
 	/**

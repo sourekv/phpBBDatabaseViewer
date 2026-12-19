@@ -24,7 +24,51 @@
 {% if S_TRUNCATED %}
 <div class="errorbox"><p>{{ lang('ACP_DBV_TRUNCATED', MAX_ROWS) }}</p></div>
 {% endif %}
+<p>
+	<input class="button2" type="button" id="dbv-copy" value="{{ lang('ACP_DBV_COPY') }}" />
+	<span id="dbv-copy-status" role="status" data-copied="{{ lang('ACP_DBV_COPIED')|e('html_attr') }}" data-failed="{{ lang('ACP_DBV_COPY_FAILED')|e('html_attr') }}"></span>
+</p>
+<div id="dbv-result">
 {% include 'databaseviewer_grid.html' %}
+</div>
+<script>
+(function() {
+	// Puts the result on the clipboard as a formatted table and, for plain text editors, as its HTML source
+	document.getElementById('dbv-copy').addEventListener('click', function() {
+		var table = document.createElement('table');
+		table.setAttribute('border', '1');
+		Array.prototype.forEach.call(document.querySelectorAll('#dbv-result tr'), function(row) {
+			var copy = table.appendChild(document.createElement('tr'));
+			Array.prototype.forEach.call(row.cells, function(cell) {
+				var full = cell.getAttribute('data-full');
+				var text = full;
+				if (text === null) {
+					// The ACP script puts a hidden column label (dfn) into every cell for narrow screens
+					var clean = cell.cloneNode(true);
+					Array.prototype.forEach.call(clean.querySelectorAll('dfn'), function(label) {
+						label.parentNode.removeChild(label);
+					});
+					text = clean.textContent.trim();
+				}
+				copy.appendChild(document.createElement(cell.tagName)).textContent = text;
+			});
+		});
+		var html = table.outerHTML.replace(/<tr>/g, '\n<tr>').replace('</table>', '\n</table>');
+		var copied = false;
+		var onCopy = function(event) {
+			event.clipboardData.setData('text/html', html);
+			event.clipboardData.setData('text/plain', html);
+			event.preventDefault();
+			copied = true;
+		};
+		document.addEventListener('copy', onCopy);
+		document.execCommand('copy');
+		document.removeEventListener('copy', onCopy);
+		var status = document.getElementById('dbv-copy-status');
+		status.textContent = status.getAttribute(copied ? 'data-copied' : 'data-failed');
+	});
+})();
+</script>
 {% endif %}
 
 {% include 'overall_footer.html' %}
